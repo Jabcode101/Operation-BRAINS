@@ -11,3 +11,103 @@ The project explores the integration of local large language models (LLMs) with 
 The infrastructure serves as an experimental platform for developing secure, reproducible AI-powered automation workflows without relying on external AI services.
 
 Add project overview
+
+## Engineering Objectives
+
+- **Network Isolation:** Restrict unnecessary network connectivity and reduce the infrastructure's attack surface.
+- **Local AI Inference:** Execute language models locally without relying on external AI inference services.
+- **Least-Privilege Access:** Limit service accounts, permissions, and administrative access to necessary functions.
+- **System Hardening:** Implement defensive security controls at the host, network, and operating system levels.
+- **Data Privacy:** Maintain local control over AI inputs, outputs, and processing.
+- **Controlled Maintenance:** Enable temporary external connectivity for authorized system maintenance.
+- **Resource Efficiency:** Operate local AI models within available computing resources.
+- **Workflow Automation:** Develop reproducible AI-powered workflows with structured inputs and outputs.
+
+## System Architecture
+
+Operation BRAINS utilizes a virtualized architecture that separates the AI processing environment from the host's primary operating environment.
+
+A dedicated Ubuntu virtual machine operates within a Windows Hyper-V environment, connected through an isolated virtual network.
+
+The architecture is organized into four primary layers:
+
+| Layer | Purpose |
+| --- | --- |
+| Host | Virtualization, administration, and host-level security |
+| Network | Network segmentation, traffic filtering, and controlled connectivity |
+| Guest Operating System | Linux security hardening, service management, and access control |
+| Application | Local AI inference and workflow automation |
+
+### Logical Architecture — Normal Operating Mode
+
+## Technology Stack
+
+| Category | Technologies |
+| --- | --- |
+| Virtualization | Microsoft Hyper-V |
+| Operating Systems | Windows, Ubuntu Linux |
+| Network Security | UFW, Norton Smart Firewall |
+| System Hardening | AppArmor |
+| Network & Service Management | NetworkManager, Systemd |
+| Scripting & Programming | PowerShell, Bash, Python, C# |
+| Cryptography & Secure Communication | OpenSSL, TLS |
+| Local AI Inference | Ollama, Qwen3-4B (Q4_K_M) |
+| Application Integration | REST APIs, JSON Schema |
+
+## Key Accomplishments
+
+- Deployed a dedicated Ubuntu virtual machine using Microsoft Hyper-V.
+- Established an isolated virtual network with restrictive connectivity policies.
+- Implemented host-level and guest-level firewall controls.
+- Configured secure remote administration using TLS-protected RDP.
+- Established a dedicated, non-privileged service account.
+- Implemented Linux security hardening using AppArmor and automated security updates.
+- Developed Bash scripts for controlled transitions between isolated operation and maintenance modes.
+- Validated network isolation, firewall restrictions, and routing behavior.
+- Deployed a lightweight, quantized large language model using Ollama.
+- Successfully validated local AI inference through an application integration.
+
+## Current Project Status
+
+**Current Milestone:** Secure AI Infrastructure and Initial Inference Integration — Completed
+
+| Component | Status |
+| --- | --- |
+| Virtualization Environment | Completed |
+| Network Isolation | Implemented & Tested |
+| Firewall Configuration | Implemented & Tested |
+| Secure Remote Administration | Implemented & Tested |
+| Linux System Hardening | Implemented |
+| Controlled Maintenance Procedures | Implemented & Tested |
+| Local LLM Deployment | Implemented & Tested |
+| Initial AI Application Integration | Validated |
+| Advanced Workflow Automation | Planned |
+| AI Performance Benchmarking | Planned |
+| Expanded Security Testing | Planned |
+
+## Technical Documentation
+
+Detailed documentation is being developed to explain the infrastructure's design decisions, security configurations, implementation procedures, and validation methods.
+
+| Documentation | Description |
+| --- | --- |
+| System Architecture | Infrastructure design, virtualization, and network topology |
+| Network Security | Network segmentation, firewall policies, and connectivity validation |
+| System Hardening | Linux hardening, access controls, and least-privilege configuration |
+| Maintenance Procedures | Controlled connectivity and maintenance automation |
+| Local AI Inference | Model deployment, configuration, and resource considerations |
+| Workflow Automation | AI integration and structured workflow demonstrations |
+| Troubleshooting | Technical challenges, investigative methods, and implemented solutions |
+
+## Future Roadmap
+
+The next development phases of Operation BRAINS will focus on expanding AI automation capabilities while maintaining a security-first infrastructure design.
+
+- [ ] Develop reusable AI-powered automation workflows.
+- [ ] Implement structured output validation using JSON schemas.
+- [ ] Evaluate local model performance and resource utilization.
+- [ ] Expand system monitoring and security logging.
+- [ ] Implement additional AI-specific security controls.
+- [ ] Conduct expanded security and isolation testing.
+- [ ] Develop reproducible deployment and configuration procedures.
+- [ ] Evaluate infrastructure scalability and hardware optimization.
