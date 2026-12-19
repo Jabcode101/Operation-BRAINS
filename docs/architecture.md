@@ -100,3 +100,18 @@ Network isolation is enforced through multiple complementary controls rather tha
 Maintenance mode temporarily reduces network isolation and introduces additional exposure. This is an acknowledged security trade-off required to support software installation and system maintenance.
 
 Detailed firewall configurations, maintenance procedures, and network validation results are documented separately as part of the project's technical documentation.
+
+## Logical Architecture Diagram
+
+### Normal Operating Mode
+
+<img width="1459" height="982" alt="image" src="https://github.com/user-attachments/assets/6339ed85-6294-41c8-b406-aa0dc5068083" />
+
+
+*Figure 1: Logical architecture of Operation BRAINS during normal operating mode.*
+
+The diagram illustrates the virtualized infrastructure, layered security controls, restricted administrative access, local AI inference, workflow automation, and persistent application storage.
+
+Communication between n8n and Ollama occurs through localhost within the Ubuntu virtual machine. External network connectivity from the guest is restricted during normal operation.
+
+The diagram represents logical communication paths and infrastructure boundaries rather than individual packet-processing stages.
