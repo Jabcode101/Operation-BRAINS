@@ -145,7 +145,32 @@ The architecture operates under the following trust assumptions:
 - The Windows host and hypervisor are trusted infrastructure components.
 - Administrative access is limited to authorized users.
 - Local applications are not inherently trusted simply because they operate within an isolated environment.
+
+
 - AI-generated outputs require validation before being used in sensitive or consequential workflows.
 - Maintenance mode temporarily changes the network trust boundary and requires additional oversight.
 
 These boundaries reduce exposure but do not eliminate the possibility of compromise. Additional security testing is required to validate their effectiveness against more advanced threat scenarios.
+
+## Engineering Design Decisions
+
+The architecture of Operation BRAINS reflects a series of engineering decisions intended to balance security, functionality, maintainability, and resource efficiency.
+
+| Design Decision | Rationale | Trade-off |
+| --- | --- | --- |
+| Dedicated Virtual Machine | Separate AI workloads from the host operating environment. | Additional computing resource consumption. |
+| Internal Virtual Network | Reduce external network exposure and restrict communication. | Limited access to external services. |
+| Default-Deny Firewall Policies | Explicitly authorize required network communication. | Additional configuration and troubleshooting requirements. |
+| Controlled Maintenance Mode | Support software installation and updates without permanent external connectivity. | Temporarily reduced network isolation. |
+| Local AI Inference | Maintain local control over data processing and reduce dependency on external AI services. | Limited model selection and performance based on available hardware. |
+| Quantized Language Model | Reduce memory requirements and support inference on existing hardware. | Potential reduction in model accuracy and output quality. |
+| Containerized Automation Platform | Support reproducible deployment and application resource management. | Additional container security and maintenance requirements. |
+| Docker Host Networking | Simplify communication between n8n and the local Ollama API. | Reduced container-level network isolation. |
+| Persistent Application Storage | Preserve application data across container recreation. | Requires additional data protection and backup considerations. |
+| Least-Privilege Access | Restrict unnecessary user and application permissions. | Increased permission management complexity. |
+
+### Design Philosophy
+
+The initial implementation prioritizes a functional and security-conscious infrastructure foundation over maximum performance or advanced automation capabilities.
+
+Additional functionality will be introduced incrementally, with consideration for its impact on existing security controls, resource consumption, and operational reliability.
