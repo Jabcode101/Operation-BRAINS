@@ -94,7 +94,7 @@ Detailed documentation is being developed to explain the infrastructure's design
 | Documentation | Description |
 | --- | --- |
 | [System Architecture](docs/architecture.md) | Infrastructure design, virtualization, and network topology |
-| Network Security | Network segmentation, firewall policies, and connectivity validation |
+| [Network Security](docs/network-security.md) | Virtual network segmentation, firewall policies, secure remote administration, container networking, and security validation. |
 | System Hardening | Linux hardening, access controls, and least-privilege configuration |
 | Maintenance Procedures | Controlled connectivity and maintenance automation |
 | Local AI Inference | Model deployment, configuration, and resource considerations |
