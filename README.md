@@ -101,8 +101,7 @@ Detailed documentation is being developed to explain the infrastructure's design
 | [Local AI Infrastructure](docs/local-ai-infrastructure.md) | Local model deployment, quantization, inference optimization, REST API integration, and AI security considerations. |
 | [Container Security](docs/container-security.md) | Docker daemon hardening, container isolation, privilege restrictions, supply chain security, persistent storage, and resource management. |
 | [Workflow Automation](docs/workflow-automation.md) | Workflow architecture, local AI integration, structured outputs, automation security, error handling, and integration validation. |
-| Troubleshooting | Technical challenges, investigative methods, and implemented solutions |
-
+| [Security Testing and Validation](docs/security-testing.md) | Security testing methodology, infrastructure validation, security findings, residual risks, remediation priorities, and future testing procedures. |
 ## Future Roadmap
 
 The next development phases of Operation BRAINS will focus on expanding AI automation capabilities while maintaining a security-first infrastructure design.
