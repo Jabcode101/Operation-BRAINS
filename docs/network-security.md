@@ -92,3 +92,52 @@ The absence of a default gateway is one component of the network isolation strat
 Firewall restrictions, virtual network segmentation, and disabled forwarding provide complementary protections against unintended connectivity.
 
 Changes to network profiles, routing tables, or container networking configurations require additional validation to ensure the intended security posture is maintained.
+
+## Guest Firewall Policies
+
+Uncomplicated Firewall (UFW) was implemented within the Ubuntu virtual machine to enforce restrictive network communication policies.
+
+The firewall configuration follows a default-deny approach, requiring necessary network communication to be explicitly authorized.
+
+### Baseline Firewall Configuration
+
+| Policy | Implemented Configuration | Security Rationale |
+| --- | --- | --- |
+| Inbound Traffic | Default deny | Restricts unauthorized incoming connections. |
+| Outbound Traffic | Default deny | Restricts unauthorized external communication. |
+| Remote Administration | RDP permitted from the authorized host address | Limits remote administration to the designated management endpoint. |
+| Private Network Access | Explicit outbound restrictions for private IPv4 address ranges | Reduces unintended access to other private network resources. |
+| Firewall Logging | Enabled | Supports investigation of blocked network communication. |
+
+### Application Network Exposure
+
+Ollama and n8n are configured with localhost-only application interfaces.
+
+External firewall exceptions are not required for communication between these applications because their integration occurs locally within the Ubuntu virtual machine.
+
+This configuration reduces unnecessary application exposure while preserving local AI inference and workflow automation capabilities.
+
+### Temporary Maintenance Rules
+
+During authorized maintenance, temporary firewall rules permit the network communication required for software installation and system updates.
+
+Custom maintenance scripts manage the creation and removal of these temporary permissions.
+
+Following maintenance, the infrastructure returns to its restrictive baseline configuration.
+
+### Firewall Validation
+
+The following conditions were verified during the initial implementation:
+
+- UFW was active with restrictive default policies.
+- Authorized RDP communication remained functional.
+- Temporary maintenance firewall rules were removed following maintenance.
+- Existing UFW policies remained present after Docker deployment.
+
+### Security Considerations
+
+Firewall policies provide an additional layer of protection alongside virtual network segmentation and routing restrictions.
+
+Firewall rule ordering, application binding configurations, and container networking behavior must be considered when evaluating the effectiveness of these controls.
+
+Additional testing is required to independently validate all permitted and prohibited communication paths.
