@@ -26,7 +26,7 @@ The infrastructure consists of several interconnected components, each serving a
 | Internal Virtual Switch | Virtual network segmentation | Enables host-to-guest communication without directly connecting the VM to the physical network. |
 | Ubuntu Linux | Guest operating system | Provides a configurable environment for local AI services and security hardening. |
 | UFW | Guest firewall | Enforces restrictive inbound and outbound network policies. |
-| Norton Smart Firewall | Host firewall | Provides an additional layer of host-level network protection. |
+| Host-Based Firewall | Host-level network security | Provides an additional layer of network protection and supports traffic filtering at the host level. |
 | AppArmor | Mandatory access control | Restricts the behavior of applications covered by enforced security profiles. |
 | NetworkManager | Network configuration management | Supports controlled transitions between isolated and maintenance network configurations. |
 | Systemd | Service management | Supports controlled application execution and service-level security restrictions. |
