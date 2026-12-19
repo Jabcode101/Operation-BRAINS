@@ -174,3 +174,25 @@ The architecture of Operation BRAINS reflects a series of engineering decisions 
 The initial implementation prioritizes a functional and security-conscious infrastructure foundation over maximum performance or advanced automation capabilities.
 
 Additional functionality will be introduced incrementally, with consideration for its impact on existing security controls, resource consumption, and operational reliability.
+
+## Architectural Limitations
+
+Although the initial infrastructure is operational, several architectural limitations and areas requiring further validation remain.
+
+| Limitation | Potential Impact | Future Consideration |
+| --- | --- | --- |
+| CPU-Based AI Inference | Increased response latency and limited processing capacity. | Evaluate GPU-accelerated inference. |
+| Limited Virtual Machine Resources | Potential resource contention during concurrent workloads. | Conduct resource utilization and scalability testing. |
+| Docker Host Networking | Reduced network separation between containerized and guest-level services. | Evaluate alternative container networking configurations. |
+| Temporary Maintenance Connectivity | Increased network exposure during maintenance activities. | Implement more granular outbound access restrictions. |
+| Single-Host Architecture | Hardware or host failure may interrupt all application services. | Develop backup and recovery procedures. |
+| Limited Security Validation | Potential unidentified configuration weaknesses. | Conduct expanded security testing and configuration reviews. |
+| AI Output Reliability | Generated responses may contain inaccurate or unsupported information. | Implement deterministic validation and human approval mechanisms. |
+
+### Security Assurance
+
+The current infrastructure represents an initial, functional engineering implementation rather than a fully audited or production-ready environment.
+
+Existing security controls reduce exposure and restrict unnecessary access. However, their effectiveness requires continued testing, monitoring, and evaluation as additional capabilities are introduced.
+
+Future architectural changes will be evaluated against the project's core security, privacy, maintainability, and resource efficiency objectives.
