@@ -46,13 +46,15 @@ The architecture is organized into four primary layers:
 | --- | --- |
 | Virtualization | Microsoft Hyper-V |
 | Operating Systems | Windows, Ubuntu Linux |
-| Network Security | UFW, Norton Smart Firewall |
+| Network Security | UFW, Host-Based Firewall |
 | System Hardening | AppArmor |
 | Network & Service Management | NetworkManager, Systemd |
 | Scripting & Programming | PowerShell, Bash, Python, C# |
 | Cryptography & Secure Communication | OpenSSL, TLS |
 | Local AI Inference | Ollama, Qwen3-4B (Q4_K_M) |
 | Application Integration | REST APIs, JSON Schema |
+| Containerization | Docker, Docker Compose |
+| Workflow Automation | Self-Hosted n8n |
 
 ## Key Accomplishments
 
