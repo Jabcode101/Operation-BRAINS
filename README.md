@@ -100,7 +100,7 @@ Detailed documentation is being developed to explain the infrastructure's design
 | [Secure Offline File Transfer](docs/offline-file-transfer.md) | Controlled file transfer, ISO generation, cryptographic integrity verification, and restrictive filesystem handling. |
 | [Local AI Infrastructure](docs/local-ai-infrastructure.md) | Local model deployment, quantization, inference optimization, REST API integration, and AI security considerations. |
 | [Container Security](docs/container-security.md) | Docker daemon hardening, container isolation, privilege restrictions, supply chain security, persistent storage, and resource management. |
-| Workflow Automation | AI integration and structured workflow demonstrations |
+| [Workflow Automation](docs/workflow-automation.md) | Workflow architecture, local AI integration, structured outputs, automation security, error handling, and integration validation. |
 | Troubleshooting | Technical challenges, investigative methods, and implemented solutions |
 
 ## Future Roadmap
