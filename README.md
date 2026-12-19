@@ -96,7 +96,7 @@ Detailed documentation is being developed to explain the infrastructure's design
 | [System Architecture](docs/architecture.md) | Infrastructure design, virtualization, and network topology |
 | [Network Security](docs/network-security.md) | Virtual network segmentation, firewall policies, secure remote administration, container networking, and security validation. |
 | [Operating System Hardening](docs/os-hardening.md) | Least-privilege accounts, AppArmor, kernel security restrictions, patch management, service configuration, and hardening validation. |
-| Maintenance Procedures | Controlled connectivity and maintenance automation |
+| [Secure Maintenance Procedures](docs/secure-maintenance.md) | Controlled network connectivity, custom Bash automation, dynamic firewall management, software updates, rollback, and post-maintenance security validation. |
 | Local AI Inference | Model deployment, configuration, and resource considerations |
 | Workflow Automation | AI integration and structured workflow demonstrations |
 | Troubleshooting | Technical challenges, investigative methods, and implemented solutions |
