@@ -1,0 +1,77 @@
+# Operation BRAINS
+# Controlled Maintenance Configuration Template
+#
+# This file contains placeholders and is not ready for execution.
+# Populate all required values before installing the operational
+# configuration.
+#
+# Never commit deployment-specific configuration to public
+# version control.
+
+# ============================================================
+# Network Interface
+# ============================================================
+
+NETWORK_INTERFACE="<network-interface>"
+
+# ============================================================
+# NetworkManager Connection Profiles
+# ============================================================
+
+ISOLATED_PROFILE="<isolated-profile-name>"
+MAINTENANCE_PROFILE="<maintenance-profile-name>"
+
+# ============================================================
+# Hyper-V Virtual Switches
+# ============================================================
+#
+# These values are used in administrator instructions.
+# The guest scripts do not directly modify Hyper-V switches.
+
+ISOLATED_SWITCH="<isolated-switch-name>"
+MAINTENANCE_SWITCH="<maintenance-switch-name>"
+
+# ============================================================
+# Restricted IPv4 Network Ranges
+# ============================================================
+#
+# Define the private network ranges that should remain
+# restricted during maintenance operations.
+
+RESTRICTED_NETWORKS=(
+    "<restricted-ipv4-cidr-1>"
+    "<restricted-ipv4-cidr-2>"
+    "<restricted-ipv4-cidr-3>"
+)
+
+# ============================================================
+# Maintenance Service Ports
+# ============================================================
+
+DNS_PORT="<dns-service-port>"
+HTTP_PORT="<http-service-port>"
+HTTPS_PORT="<https-service-port>"
+
+# ============================================================
+# External Route Validation
+# ============================================================
+#
+# Select an external IPv4 destination for local routing checks.
+# Route lookup does not transmit packets to the destination.
+
+ROUTE_TEST_DESTINATION="<external-ipv4-address>"
+
+# ============================================================
+# Temporary Firewall Rule Identification
+# ============================================================
+#
+# Reserved prefix used to identify temporary maintenance rules.
+# Permanent firewall rules must not use this prefix.
+
+MAINTENANCE_RULE_PREFIX="BRAINS-MAINT-"
+
+# ============================================================
+# Installed Script Locations
+# ============================================================
+
+MAINTENANCE_OFF_SCRIPT="/usr/local/sbin/maintenance-off"
