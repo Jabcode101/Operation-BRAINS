@@ -14,3 +14,35 @@ The network security architecture supports two operating modes:
 - **Maintenance Mode:** Temporarily permits external connectivity for authorized software installation, updates, and dependency management.
 
 This document describes the implemented network security controls, their engineering rationale, validation procedures, and known limitations.
+
+## Network Segmentation
+
+A dedicated Hyper-V internal virtual switch was created to establish a segmented network between the Windows host and Ubuntu virtual machine.
+
+This configuration enables authorized host-to-guest communication without directly connecting the guest to the physical network.
+
+### Virtual Switch Selection
+
+Three Hyper-V virtual switch configurations were considered:
+
+| Switch Type | Connectivity | Suitability |
+| --- | --- | --- |
+| External | Connects virtual machines to the physical network. | Not selected due to increased network exposure. |
+| Internal | Enables communication between the host and connected virtual machines. | Selected to support isolated operation and host-based administration. |
+| Private | Enables communication only between connected virtual machines. | Not selected because direct host-to-guest administration was required. |
+
+### Implemented Configuration
+
+- Dedicated internal virtual switch for the AI environment.
+- Static IPv4 addressing between the host and guest.
+- No direct connection to the physical network during normal operation.
+- Restricted host-to-guest administrative communication.
+- Separate network configuration for controlled maintenance.
+
+### Security Rationale
+
+The internal virtual switch reduces unnecessary network exposure while preserving administrative access from the Windows host.
+
+However, an internal virtual switch does not independently guarantee network isolation. Host-based routing, network address translation, or configuration changes could introduce unintended connectivity.
+
+Additional routing restrictions and firewall policies were therefore implemented to reinforce the intended network boundary.
