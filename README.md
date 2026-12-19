@@ -93,7 +93,7 @@ Detailed documentation is being developed to explain the infrastructure's design
 
 | Documentation | Description |
 | --- | --- |
-| System Architecture | Infrastructure design, virtualization, and network topology |
+| [System Architecture](docs/architecture.md) | Infrastructure design, virtualization, and network topology |
 | Network Security | Network segmentation, firewall policies, and connectivity validation |
 | System Hardening | Linux hardening, access controls, and least-privilege configuration |
 | Maintenance Procedures | Controlled connectivity and maintenance automation |
