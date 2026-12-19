@@ -46,3 +46,49 @@ The internal virtual switch reduces unnecessary network exposure while preservin
 However, an internal virtual switch does not independently guarantee network isolation. Host-based routing, network address translation, or configuration changes could introduce unintended connectivity.
 
 Additional routing restrictions and firewall policies were therefore implemented to reinforce the intended network boundary.
+
+## IPv4 and IPv6 Configuration
+
+The guest network configuration was designed to support authorized host-to-guest communication while restricting unintended network access.
+
+NetworkManager was used to manage separate network profiles for normal operation and controlled maintenance.
+
+### Normal Operating Mode
+
+| Configuration | Implemented Setting | Security Rationale |
+| --- | --- | --- |
+| IPv4 Addressing | Static private IPv4 address | Provides predictable addressing for administrative access. |
+| Subnet | Dedicated private subnet | Establishes a separate logical network segment. |
+| Default Gateway | Not configured | Prevents ordinary routing to destinations outside the local subnet. |
+| IPv6 | Disabled on the isolated network profile | Reduces unintended connectivity through an additional network protocol. |
+| IPv4 Forwarding | Disabled | Prevents the guest from acting as an IPv4 router. |
+| IPv6 Forwarding | Disabled | Prevents the guest from acting as an IPv6 router. |
+| Profile Activation | Automatic | Supports restoration of the intended isolated configuration during normal startup. |
+
+### Maintenance Network Profile
+
+A separate NetworkManager profile was configured to support authorized maintenance activities.
+
+- Dynamic IPv4 configuration using DHCP.
+- IPv6 disabled.
+- Automatic profile activation disabled.
+- Temporary activation through administrative maintenance scripts.
+- Restoration of the isolated network profile following maintenance.
+
+### Configuration Validation
+
+The following network conditions were verified during the initial implementation:
+
+- The isolated network profile was active.
+- The routing table contained the dedicated local subnet.
+- No default IPv4 route was present during normal operation.
+- External IPv4 route availability checks returned negative results.
+- IPv4 and IPv6 forwarding remained disabled following Docker deployment.
+
+### Security Considerations
+
+The absence of a default gateway is one component of the network isolation strategy rather than a complete security boundary.
+
+Firewall restrictions, virtual network segmentation, and disabled forwarding provide complementary protections against unintended connectivity.
+
+Changes to network profiles, routing tables, or container networking configurations require additional validation to ensure the intended security posture is maintained.
