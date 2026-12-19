@@ -115,3 +115,37 @@ The diagram illustrates the virtualized infrastructure, layered security control
 Communication between n8n and Ollama occurs through localhost within the Ubuntu virtual machine. External network connectivity from the guest is restricted during normal operation.
 
 The diagram represents logical communication paths and infrastructure boundaries rather than individual packet-processing stages.
+
+## Trust Boundaries
+
+Operation BRAINS establishes multiple logical trust boundaries to limit unnecessary access, restrict communication between components, and reduce the potential impact of a security compromise.
+
+### Defined Trust Boundaries
+
+| Trust Boundary | Security Controls | Security Objective |
+| --- | --- | --- |
+| External Network and Guest Environment | Internal virtual switch, routing restrictions, firewall policies | Prevent unintended external connectivity during normal operation. |
+| Windows Host and Ubuntu VM | Virtualization, host-based firewall, restricted RDP access | Limit communication between the host and guest environments. |
+| Administrative and Service Accounts | Least-privilege permissions, restricted login shells, file permissions | Prevent unnecessary administrative access and privilege escalation. |
+| Operating System and Applications | AppArmor, systemd restrictions, dedicated service accounts | Limit application access to operating system resources. |
+| Container and Guest Operating System | Non-root execution, restricted Linux capabilities, no-new-privileges configuration | Reduce container privileges and potential impact on the guest operating system. |
+
+### Application Communication
+
+Communication between n8n and Ollama occurs through localhost within the Ubuntu virtual machine.
+
+Both application interfaces are configured for local access, reducing unnecessary network exposure.
+
+Docker host networking was selected to simplify local API communication between n8n and Ollama. However, this configuration removes separate container-level network isolation and represents an acknowledged security trade-off.
+
+### Trust Assumptions
+
+The architecture operates under the following trust assumptions:
+
+- The Windows host and hypervisor are trusted infrastructure components.
+- Administrative access is limited to authorized users.
+- Local applications are not inherently trusted simply because they operate within an isolated environment.
+- AI-generated outputs require validation before being used in sensitive or consequential workflows.
+- Maintenance mode temporarily changes the network trust boundary and requires additional oversight.
+
+These boundaries reduce exposure but do not eliminate the possibility of compromise. Additional security testing is required to validate their effectiveness against more advanced threat scenarios.
