@@ -177,7 +177,7 @@ The workflow automation interface is accessed through a web browser running with
 
 The n8n application listens on the local loopback interface.
 
-    http://127.0.0.1:5678
+    http://<loopback-address>:<approved-service-port>
 
 Host networking allows the containerized application to utilize the guest operating system's network environment.
 
