@@ -491,7 +491,7 @@ The initial deployment utilizes the following configuration:
 | --- | --- |
 | Language Model | Qwen3-4B |
 | Quantization | Q4_K_M |
-| Configured Context Window | 2,048 tokens |
+| Effective Context Window | Pending configuration verification |
 | Inference Method | CPU-based |
 | Inference Runtime | Ollama |
 
@@ -599,7 +599,7 @@ Resource management decisions prioritize infrastructure stability, controlled in
 | Inference Method | CPU-based |
 | Language Model | Qwen3-4B |
 | Model Quantization | Q4_K_M |
-| Context Window | 2,048 tokens |
+| Context Window | Effective token capacity pending verification |
 
 Computational resources are shared between the operating system, inference runtime, container infrastructure, and workflow automation services.
 
@@ -629,7 +629,13 @@ Additional requests may be queued or rejected depending on runtime conditions an
 
 ### Context Window Optimization
 
-The configured context window of 2,048 tokens complements the model concurrency and parallel inference restrictions.
+Context window management complements model concurrency
+and parallel inference restrictions by controlling the
+amount of context available during inference.
+
+A context window of 2,048 tokens was previously recorded
+for the original deployment. However, the effective
+configuration and its source require further verification.
 
 Limiting context capacity helps constrain memory requirements associated with attention caching and inference processing.
 
