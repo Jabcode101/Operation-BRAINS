@@ -169,7 +169,7 @@ if [[ "$(stat -c '%u:%g:%a' "$MAINTENANCE_OFF_SCRIPT")" != "0:0:700" ]]; then
     exit 1
 fi
 
-if ! ufw status | grep -q "^Status: active"; then
+if ! firewall_status=$(ufw status) || ! grep -q "^Status: active" <<< "$firewall_status"; then
     echo "ERROR: UFW is not active."
     exit 1
 fi
