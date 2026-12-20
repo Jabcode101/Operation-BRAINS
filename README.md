@@ -104,6 +104,7 @@ Detailed documentation is being developed to explain the infrastructure's design
 | [Security Testing and Validation](docs/security-testing.md) | Security testing methodology, infrastructure validation, security findings, residual risks, remediation priorities, and future testing procedures. |
 | [Infrastructure Scripts and Utilities](scripts/README.md) | Custom maintenance automation, offline file transfer, and cryptographic integrity verification utilities. |
 | [Infrastructure Configurations](configs/README.md) | Docker, n8n, and Ollama configurations, security controls, and deployment procedures. |
+| [Infrastructure Deployment Guide](docs/deployment-guide.md) | End-to-end infrastructure deployment, security configuration, application integration, validation, and recovery procedures. |
 
 ## Repository Structure
 
