@@ -102,6 +102,42 @@ Detailed documentation is being developed to explain the infrastructure's design
 | [Container Security](docs/container-security.md) | Docker daemon hardening, container isolation, privilege restrictions, supply chain security, persistent storage, and resource management. |
 | [Workflow Automation](docs/workflow-automation.md) | Workflow architecture, local AI integration, structured outputs, automation security, error handling, and integration validation. |
 | [Security Testing and Validation](docs/security-testing.md) | Security testing methodology, infrastructure validation, security findings, residual risks, remediation priorities, and future testing procedures. |
+| [Infrastructure Scripts and Utilities](scripts/README.md) | Custom maintenance automation, offline file transfer, and cryptographic integrity verification utilities. |
+| [Infrastructure Configurations](configs/README.md) | Docker, n8n, and Ollama configurations, security controls, and deployment procedures. |
+
+## Repository Structure
+
+The repository separates technical documentation,
+infrastructure automation, and application configurations
+to support maintainability and reproducible deployments.
+
+- `docs/` — Architecture, security engineering, infrastructure
+  design, and validation documentation.
+- `scripts/` — Custom infrastructure automation and security
+  utilities.
+- `configs/` — Infrastructure and application configuration
+  files with supporting deployment documentation.
+
+### Implementation Status
+
+This repository distinguishes between:
+
+- Implemented infrastructure and security controls.
+- Functionally validated components.
+- Sanitized adaptations of original configurations.
+- Enhanced automation utilities requiring further testing.
+- Proposed security improvements and future capabilities.
+
+The original infrastructure demonstrated successful local
+AI inference and workflow automation integration.
+
+Published configuration templates and enhanced utilities
+require independent validation before deployment.
+
+Operation BRAINS is an ongoing personal security engineering
+project and is not represented as a fully audited or
+production-ready infrastructure platform.
+
 ## Future Roadmap
 
 The next development phases of Operation BRAINS will focus on expanding AI automation capabilities while maintaining a security-first infrastructure design.
