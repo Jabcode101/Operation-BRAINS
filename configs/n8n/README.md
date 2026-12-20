@@ -149,8 +149,18 @@ Review every supplied value before deployment.
 ### Step 3: Validate Compose Configuration
 
 ```bash
-docker compose config --quiet
+docker compose --env-file .env config --quiet
 ```
+
+> **Environment configuration precaution:** Execute Docker
+> Compose commands from the deployment directory.
+> Explicitly specifying the environment file improves
+> configuration consistency. However, exported shell
+> environment variables may take precedence over values
+> defined in the environment file.
+>
+> Verify that no conflicting environment variables are
+> present before deploying the container.
 
 Do not proceed if configuration validation fails.
 
@@ -172,7 +182,7 @@ or offline transfer procedure.
 ### Step 5: Start the Application
 
 ```bash
-docker compose up -d --pull never
+docker compose --env-file .env up -d --pull never
 ```
 
 The pull restriction prevents Compose from automatically
@@ -181,8 +191,8 @@ retrieving a missing container image during startup.
 ### Step 6: Verify Application Availability
 
 ```bash
-docker compose ps
-docker compose logs --tail 50 n8n
+docker compose --env-file .env ps
+docker compose --env-file .env logs --tail 50 n8n
 ```
 
 Access the application from a browser running inside
@@ -196,9 +206,9 @@ before creating operational workflows.
 ### Container Configuration
 
 ```bash
-docker compose ps
-docker compose exec n8n id
-docker compose exec n8n cat /proc/1/status
+docker compose --env-file .env ps
+docker compose --env-file .env exec n8n id
+docker compose --env-file .env exec n8n cat /proc/1/status
 ```
 
 Review the effective user identity, Linux capabilities,
@@ -245,25 +255,25 @@ or reliability of future autonomous workflows.
 ### Stop the Application
 
 ```bash
-docker compose stop
+docker compose --env-file .env stop
 ```
 
 ### Start an Existing Container
 
 ```bash
-docker compose start
+docker compose --env-file .env start
 ```
 
 ### Inspect Application Logs
 
 ```bash
-docker compose logs --tail 100 n8n
+docker compose --env-file .env logs --tail 100 n8n
 ```
 
 ### Remove the Container
 
 ```bash
-docker compose down
+docker compose --env-file .env down
 ```
 
 The named application volume is normally retained when
