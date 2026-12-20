@@ -136,8 +136,8 @@ The Ollama REST API is restricted to the IPv4 loopback interface.
 
 | Configuration | Value |
 | --- | --- |
-| Listening Address | 127.0.0.1 |
-| API Port | 11434 |
+| Listening Address | Loopback |
+| API Port | Deployment-specific |
 | Intended Access Scope | Local guest environment |
 | External API Exposure | Not required |
 | Inference Execution | Local CPU-based processing |
@@ -767,7 +767,7 @@ The model discovery endpoint enables applications to retrieve information about 
 
 Illustrative request:
 
-    curl http://127.0.0.1:11434/api/tags
+    curl "${OLLAMA_BASE_URL}/api/tags"
 
 Successful model discovery establishes that the inference API is accessible and capable of returning model information.
 
