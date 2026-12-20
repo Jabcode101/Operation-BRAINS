@@ -227,8 +227,8 @@ Authorized maintenance activities require additional network communication to ac
 
 Custom maintenance automation introduces temporary firewall exceptions for:
 
-- Outbound HTTP communication over TCP port 80.
-- Outbound HTTPS communication over TCP port 443.
+- Outbound HTTP communication over the approved TCP service port.
+- Outbound HTTPS communication over the approved TCP service port.
 - DNS resolution required during maintenance.
 
 These exceptions are introduced without disabling the firewall or replacing its default-deny policies.
