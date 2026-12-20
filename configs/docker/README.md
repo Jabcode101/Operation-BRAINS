@@ -84,6 +84,15 @@ If the configuration file exists, create a backup:
 sudo cp --no-clobber /etc/docker/daemon.json \
     /etc/docker/daemon.json.backup
 ```
+> **Backup precaution:** If the backup file already exists,
+> stop and verify that it represents the current configuration.
+> Archive any previous backup before creating a new one.
+> Confirm that the backup was successfully created before
+> proceeding with configuration changes.
+>
+> If no previous configuration exists, document that state.
+> Rollback procedures must account for the absence of an
+> original configuration file.
 
 Confirm that the backup exists and contains the intended
 configuration before proceeding.
