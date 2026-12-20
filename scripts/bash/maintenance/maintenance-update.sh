@@ -130,7 +130,7 @@ trap rollback ERR INT TERM
 # Maintenance Preconditions
 # ============================================================
 
-if ! ufw status | grep -q "^Status: active"; then
+Improve firewall status verification in maintenance activation script
     echo "ERROR: UFW is not active."
     rollback
 fi
