@@ -2396,3 +2396,39 @@ security validation status.
 - [Ollama Service Configuration](../configs/ollama/ollama.service)
 - [Ollama Configuration Guide](../configs/ollama/README.md)
 - [Infrastructure Deployment Guide](deployment-guide.md)
+
+## Published Bash Script Syntax Validation
+
+The published Bash scripts underwent static syntax
+validation using Bash's `-n` option.
+
+This validation was performed on the public repository
+without executing maintenance operations or modifying
+the operational virtual machine.
+
+| Test ID | Script | Result |
+|---|---|---|
+| SYN-001 | maintenance-on.sh | Pass |
+| SYN-002 | maintenance-update.sh | Pass |
+| SYN-003 | maintenance-off.sh | Pass |
+| SYN-004 | verify-file-integrity.sh | Pass |
+
+### Remediation
+
+Syntax validation identified an invalid conditional
+statement in the maintenance update script.
+
+The affected statement was corrected, and subsequent
+syntax validation completed successfully.
+
+### Validation Limitations
+
+Syntax validation does not establish:
+
+- Functional correctness.
+- Firewall rule enforcement.
+- Runtime error handling effectiveness.
+- Rollback reliability.
+- Linux environment compatibility.
+
+Operational validation remains a future testing objective.
