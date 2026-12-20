@@ -2281,3 +2281,118 @@ Future infrastructure development should incorporate corresponding security cont
 The long-term objective is to establish a maintainable, reproducible, and security-focused infrastructure supported by documented engineering decisions and measurable validation results.
 
 The objective is to establish a maintainable infrastructure whose security characteristics can be evaluated, documented, and progressively improved.
+
+## Supplemental Systemd Security Validation
+
+Additional security controls were identified during
+the review of the original Ollama service definition.
+
+These controls extend the operating system hardening
+baseline through service-specific privilege restrictions,
+filesystem sandboxing, and IP access restrictions.
+
+### Service Configuration Validation
+
+| Test ID | Security Control | Expected Result | Status |
+|---|---|---|---|
+| SVC-001 | Dedicated service identity | Non-root execution. | Pending runtime validation |
+| SVC-002 | NoNewPrivileges | Privilege acquisition restricted. | Pending runtime validation |
+| SVC-003 | CapabilityBoundingSet | Unnecessary capabilities removed. | Pending runtime validation |
+| SVC-004 | PrivateTmp | Private temporary directories available. | Pending runtime validation |
+| SVC-005 | ProtectSystem | Unauthorized filesystem writes restricted. | Pending runtime validation |
+| SVC-006 | ProtectHome | Access to protected home directories restricted. | Pending configuration confirmation |
+| SVC-007 | ReadWritePaths | Authorized application storage remains writable. | Pending configuration confirmation |
+| SVC-008 | UMask | Restrictive default file creation permissions. | Pending runtime validation |
+| SVC-009 | IPAddressDeny | Unauthorized IP communication restricted. | Pending runtime validation |
+| SVC-010 | IPAddressAllow | Authorized loopback communication available. | Pending runtime validation |
+| SVC-011 | Restart policy | Service recovery following qualifying failures. | Pending |
+| SVC-012 | Configuration compatibility | Service definition passes configuration validation. | Pending |
+
+### Inference Configuration Validation
+
+| Test ID | Security or Operational Control | Expected Result | Status |
+|---|---|---|---|
+| INF-001 | Cloud functionality | Supported cloud features disabled. | Configuration identified |
+| INF-002 | Parallel inference | Limited to one parallel request. | Configuration identified |
+| INF-003 | Loaded models | Limited to one simultaneously loaded model. | Configuration identified |
+| INF-004 | Context window | Effective context size confirmed. | Pending |
+| INF-005 | Resource consumption | Operationally acceptable CPU and memory usage. | Pending |
+| INF-006 | Local inference | Successful local model execution. | Pass |
+
+### Configuration Inspection
+
+Inspect the effective systemd service properties:
+
+```bash
+systemctl show ollama \
+    -p User \
+    -p Group \
+    -p NoNewPrivileges \
+    -p CapabilityBoundingSet \
+    -p PrivateTmp \
+    -p ProtectSystem \
+    -p ProtectHome \
+    -p ReadWritePaths \
+    -p UMask \
+    -p IPAddressAllow \
+    -p IPAddressDeny
+```
+
+Perform a configuration-based security assessment:
+
+```bash
+sudo systemd-analyze security ollama.service
+```
+
+Validate the installed service definition:
+
+```bash
+sudo systemd-analyze verify ollama.service
+```
+
+Inspect active model configuration during inference:
+
+```bash
+ollama ps
+```
+
+### Outstanding Validation Requirements
+
+The recovered service definition provides evidence
+of intended security controls.
+
+Additional testing is required to establish their
+effective enforcement.
+
+Priority validation activities include:
+
+- Confirming the effective filesystem sandbox directives.
+- Verifying service execution privileges.
+- Evaluating service-level IP filtering.
+- Confirming kernel compatibility with IP filtering.
+- Verifying effective inference context configuration.
+- Measuring CPU and memory consumption.
+- Evaluating service recovery behavior.
+- Testing unauthorized resource access.
+- Validating the sanitized public service definition.
+
+Potentially disruptive security tests must be performed
+within an authorized test environment.
+
+### Validation Conclusion
+
+Successful local inference demonstrates application
+functionality but does not independently establish
+comprehensive security control enforcement.
+
+Configuration evidence and runtime evidence must be
+evaluated separately before assigning a passing
+security validation status.
+
+### Supporting Documentation
+
+- [Operating System Hardening](os-hardening.md)
+- [Local AI Infrastructure](local-ai-infrastructure.md)
+- [Ollama Service Configuration](../configs/ollama/ollama.service)
+- [Ollama Configuration Guide](../configs/ollama/README.md)
+- [Infrastructure Deployment Guide](deployment-guide.md)
