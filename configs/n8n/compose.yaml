@@ -8,8 +8,6 @@ services:
   n8n:
     image: "docker.n8n.io/n8nio/n8n@sha256:${N8N_IMAGE_DIGEST:?Required}"
 
-    container_name: brains-n8n
-
     network_mode: host
 
     restart: "no"
