@@ -747,8 +747,8 @@ This separation supports:
 | --- | --- |
 | API Provider | Ollama |
 | Communication Protocol | HTTP |
-| Listening Address | 127.0.0.1 |
-| API Port | 11434 |
+| Listening Address | Loopback |
+| API Port | Deployment-specific |
 | Data Representation | JSON |
 | Client Application | n8n |
 | Communication Scope | Local guest environment |
