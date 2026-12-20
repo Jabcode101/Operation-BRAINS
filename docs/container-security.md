@@ -423,10 +423,10 @@ Host networking does not require conventional Docker bridge networking or contai
 
 The workflow automation platform and inference runtime communicate through the guest operating system's loopback interface.
 
-| Application | Listening Address | Port |
+| Application | Listening Interface | Port |
 | --- | --- | --- |
-| Ollama | 127.0.0.1 | 11434 |
-| n8n | 127.0.0.1 | 5678 |
+| Ollama | Loopback | Deployment-specific |
+| n8n | Loopback | Deployment-specific |
 
 The application integration utilizes local HTTP communication without requiring the inference runtime to listen on an external network interface.
 
@@ -437,10 +437,10 @@ The application integration utilizes local HTTP communication without requiring 
         Shared Network Namespace
             |
             +-- n8n Workflow Automation
-            |       127.0.0.1:5678
+            |       Local Loopback Endpoint
             |
             +-- Ollama Inference API
-                    127.0.0.1:11434
+                    Local Loopback Endpoint
 
 The workflow automation platform submits inference requests directly to the local Ollama API.
 
