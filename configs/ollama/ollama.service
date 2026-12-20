@@ -1,0 +1,54 @@
+# Operation BRAINS
+# Security-Focused Local AI Service
+#
+# Sanitized adaptation of the original deployment.
+# Replace deployment-specific placeholders before use.
+
+[Unit]
+Description=Ollama Local AI Service
+After=network.target
+
+[Service]
+Type=simple
+
+# Dedicated non-root service identity
+User=ollama
+Group=ollama
+
+# Application execution
+ExecStart=/opt/ollama/bin/ollama serve
+WorkingDirectory=/var/lib/ollama
+
+# Application environment
+Environment="HOME=/var/lib/ollama"
+Environment="OLLAMA_HOST=<ipv4-loopback-address>:<approved-service-port>"
+Environment="OLLAMA_MODELS=/var/lib/ollama/models"
+
+# Privacy and inference resource management
+Environment="OLLAMA_NO_CLOUD=1"
+Environment="OLLAMA_NUM_PARALLEL=1"
+Environment="OLLAMA_MAX_LOADED_MODELS=1"
+
+# Privilege restrictions
+NoNewPrivileges=true
+CapabilityBoundingSet=
+
+# Filesystem isolation
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/ollama
+
+# Restrictive default file permissions
+UMask=0077
+
+# Service-level IP access restrictions
+IPAddressDeny=any
+IPAddressAllow=localhost
+
+# Service recovery
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
