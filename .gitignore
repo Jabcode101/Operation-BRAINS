@@ -1,0 +1,46 @@
+# Private environment configurations
+.env
+.env.*
+!.env.example
+
+# Deployment-specific maintenance configuration
+maintenance.conf
+
+# Private keys and authentication material
+*.key
+*.pem
+*.p12
+*.pfx
+
+# Local databases and application state
+*.sqlite
+*.sqlite3
+*.db
+
+# Backup and temporary files
+*.bak
+*.backup
+*.tmp
+*.partial
+
+# Virtual media and disk images
+*.iso
+*.vhd
+*.vhdx
+*.avhdx
+
+# Local AI model files
+*.gguf
+*.safetensors
+
+# Logs and diagnostic artifacts
+*.log
+
+# Python-generated artifacts
+__pycache__/
+*.pyc
+.venv/
+
+# Operating system artifacts
+.DS_Store
+Thumbs.db
