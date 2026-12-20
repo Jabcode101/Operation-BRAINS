@@ -1,0 +1,46 @@
+# Operation BRAINS
+# Security-Focused n8n Deployment
+#
+# Sanitized configuration based on the original deployment.
+# Deployment-specific values must be supplied before use.
+
+services:
+  n8n:
+    image: "docker.n8n.io/n8nio/n8n@sha256:${N8N_IMAGE_DIGEST:?Required}"
+
+    container_name: brains-n8n
+
+    network_mode: host
+
+    restart: "no"
+
+    user: "1000:1000"
+
+    mem_limit: 1g
+    cpus: 2.0
+
+    security_opt:
+      - no-new-privileges:true
+
+    cap_drop:
+      - ALL
+
+    environment:
+      N8N_HOST: localhost
+      N8N_LISTEN_ADDRESS: "${N8N_LISTEN_ADDRESS:?Required}"
+      N8N_PORT: "${N8N_PORT:?Required}"
+      N8N_PROTOCOL: http
+
+      N8N_DIAGNOSTICS_ENABLED: "false"
+      N8N_VERSION_NOTIFICATIONS_ENABLED: "false"
+      N8N_TEMPLATES_ENABLED: "false"
+      N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS: "true"
+
+      GENERIC_TIMEZONE: "${DEPLOYMENT_TIMEZONE:-UTC}"
+      TZ: "${DEPLOYMENT_TIMEZONE:-UTC}"
+
+    volumes:
+      - n8n_data:/home/node/.n8n
+
+volumes:
+  n8n_data:
