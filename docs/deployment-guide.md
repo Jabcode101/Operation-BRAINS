@@ -1138,13 +1138,13 @@ sudo docker compose --env-file .env up -d --pull never
 Inspect container status:
 
 ```bash
-sudo docker compose ps
+sudo docker compose --env-file .env ps
 ```
 
 Inspect application logs:
 
 ```bash
-sudo docker compose logs --tail 50 n8n
+sudo docker compose --env-file .env logs --tail 50 n8n
 ```
 
 Access the approved local application endpoint
